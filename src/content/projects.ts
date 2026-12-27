@@ -29,9 +29,9 @@ export const projects: Project[] = [
     detail:
       'Built so far: fire-spread and aircraft models, scenarios from Copernicus EMS fires, a PPO training pipeline and an interactive 3D replay workspace over Sentinel-2 imagery.',
     tags: ['Python', 'PyTorch', 'Reinforcement learning', 'Geospatial data', 'Three.js'],
-    video: '/media/pandion.mp4',
-    image: '/media/pandion.jpg',
-    caption: 'Demo — the same fire under three controllers, then replayed in the 3D workspace on Sentinel-2 imagery and real terrain. Recorded in November 2026 with an earlier version.',
+    video: '/media/pandion-compare.mp4',
+    image: '/media/pandion-compare.jpg',
+    caption: 'The same simulated fire near Plasencia, Spain, over one hour. From left to right: a learned policy (141 ha burned), a simple written rule (152 ha) and no aircraft (336 ha). One example, not the average. Aerial photography and terrain: PNOA, MDT CC BY 4.0 scne.es © IGN España.',
     link: { href: 'https://github.com/MrJuandi/pandion', label: 'GitHub' },
     sections: [
       {
