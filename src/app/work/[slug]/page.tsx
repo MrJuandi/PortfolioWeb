@@ -33,6 +33,7 @@ export default function CaseStudy({ params }: { params: { slug: string } }) {
             <div><dt>when</dt><dd>{p.year}</dd></div>
             <div><dt>status</dt><dd>{p.status}</dd></div>
             <div><dt>stack</dt><dd>{p.tags.join(', ')}</dd></div>
+            {p.demo && <div><dt>demo</dt><dd><a href={p.demo.href}>{p.demo.label}</a></dd></div>}
             {p.link && <div><dt>code</dt><dd><a href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a></dd></div>}
           </dl>
         </div>
