@@ -15,7 +15,6 @@ export type Project = {
   image?: string;
   caption?: string;
   link?: { href: string; label: string };
-  demo?: { href: string; label: string };
   sections: Section[];
 };
 
@@ -34,7 +33,6 @@ export const projects: Project[] = [
     image: '/media/pandion.jpg',
     caption: 'Demo — the same fire under three controllers, then replayed in the 3D workspace on Sentinel-2 imagery and real terrain. Recorded in November 2026 with an earlier version.',
     link: { href: 'https://github.com/MrJuandi/pandion', label: 'GitHub' },
-    demo: { href: '/pandion/index.html', label: 'Watch one fire three ways, in 3D' },
     sections: [
       {
         label: 'The question',
