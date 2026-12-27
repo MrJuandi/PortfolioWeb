@@ -15,6 +15,7 @@ export type Project = {
   image?: string;
   caption?: string;
   link?: { href: string; label: string };
+  demo?: { href: string; label: string };
   sections: Section[];
 };
 
@@ -25,19 +26,21 @@ export const projects: Project[] = [
     year: 'Since Sep 2026',
     status: 'Work in progress',
     description:
-      'Research simulator for wildfire response. A reinforcement-learning policy decides where and when a water-dropping aircraft acts, and is evaluated against transparent baselines on real terrain from past fires, with the same delayed information they would have had.',
+      'Research simulator for wildfire response. A reinforcement-learning policy decides where and when a water-dropping aircraft acts, and is compared with written rules on real terrain from past fires. So far it does about as well as a good simple rule.',
     detail:
       'Built so far: fire-spread and aircraft models, scenarios from Copernicus EMS fires, a PPO training pipeline and an interactive 3D replay workspace over Sentinel-2 imagery.',
     tags: ['Python', 'PyTorch', 'Reinforcement learning', 'Geospatial data', 'Three.js'],
     video: '/media/pandion.mp4',
     image: '/media/pandion.jpg',
-    caption: 'Demo — the same fire under three controllers, then replayed in the 3D workspace on Sentinel-2 imagery and real terrain.',
+    caption: 'Demo — the same fire under three controllers, then replayed in the 3D workspace on Sentinel-2 imagery and real terrain. Recorded in November 2026 with an earlier version.',
+    link: { href: 'https://github.com/MrJuandi/pandion', label: 'GitHub' },
+    demo: { href: '/pandion/index.html', label: 'Watch one fire three ways, in 3D' },
     sections: [
       {
         label: 'The question',
         body: [
-          'Air support in a wildfire is a sequence of decisions made with information that arrives late and incomplete: where to drop, when to refill, which front to hold.',
-          'Pandion asks whether a learned policy can make those decisions better than transparent rules when every controller sees exactly the same delayed observations.',
+          'Air support in a wildfire is a sequence of decisions: where to drop, when to refill, which front to hold.',
+          'Pandion asks whether a learned policy can make those decisions better than written rules when all of them fly the same fires, with the same aircraft and water.',
         ],
       },
       {
@@ -45,13 +48,15 @@ export const projects: Project[] = [
         body: [
           'A simulator that keeps the true state of the fire separate from what a controller could actually observe, with surface-fire spread from standard fuel models and a CL-415 reference aircraft that travels, drops, returns and refills instead of teleporting.',
           'Scenarios built from Copernicus EMS activations in Spain, France and Italy, with sourced elevation, recorded weather where available and pre-fire Sentinel-2 imagery, all with provenance and hashes.',
-          'A PPO training pipeline compared against direct-attack, containment and hold-aware heuristics, and an offline 3D workspace to replay and compare episodes.',
+          'A PPO training pipeline compared with rules written by people, from direct attack to one that finishes a started cell before a new one, and an offline 3D workspace to replay and compare episodes.',
         ],
       },
       {
         label: 'Where it stands',
         body: [
-          'An early research prototype, not an operational tool. Physical validation is still open, and results are reported against baselines, failures and worst cases included.',
+          'The networks do about as well as a good simple rule, and are not shown to do better. In December 2026, three networks trained with a corrected simulator burned 0.79 ha less than the best written rule on average, on 185 simulated fires in ten areas set apart. The 95% interval, −3.19 to +1.61, includes zero.',
+          'Giving each aircraft its own network showed no difference either, so one network flies both.',
+          'An early research prototype, not an operational tool. Every result is from the simulator, whose fire and water models have not been validated for real use. Wind and ignitions are synthetic, and controllers see the whole fire without delay.',
         ],
       },
     ],

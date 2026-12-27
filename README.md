@@ -28,6 +28,7 @@ src/
 └── lib/          Share-card layout
 public/media/     Project demos and posters
 public/data/      Recorded Pandion episode replayed on the homepage
+public/pandion/   Copy of `site/` from the Pandion repository: project page and 3D viewer
 ```
 
 ## Editing content
